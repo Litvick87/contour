@@ -1,1 +1,797 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Contour</string>
+    <bool name="translate_core_text">true</bool>
+    <string name="list_separator">"; "</string>
 
+    <!-- Отчёт об импорте -->
+    <string name="import_preserved_send_blocked">Сохранено без изменений; отправка заблокирована: %1$s</string>
+    <plurals name="import_empty_filters_skipped">
+        <item quantity="one">пропущен %d пустой фильтр</item>
+        <item quantity="few">пропущено %d пустых фильтра</item>
+        <item quantity="many">пропущено %d пустых фильтров</item>
+        <item quantity="other">пропущено %d пустых фильтров</item>
+    </plurals>
+    <plurals name="import_disabled_filters_skipped">
+        <item quantity="one">пропущен %d отключённый фильтр</item>
+        <item quantity="few">пропущено %d отключённых фильтра</item>
+        <item quantity="many">пропущено %d отключённых фильтров</item>
+        <item quantity="other">пропущено %d отключённых фильтров</item>
+    </plurals>
+    <plurals name="import_unsupported_filters_dropped">
+        <item quantity="one">удалён %d неподдерживаемый фильтр</item>
+        <item quantity="few">удалено %d неподдерживаемых фильтра</item>
+        <item quantity="many">удалено %d неподдерживаемых фильтров</item>
+        <item quantity="other">удалено %d неподдерживаемых фильтров</item>
+    </plurals>
+    <plurals name="import_bands_over_dropped">
+        <item quantity="one">удалена %1$d полоса сверх лимита %2$d</item>
+        <item quantity="few">удалено %1$d полосы сверх лимита %2$d</item>
+        <item quantity="many">удалено %1$d полос сверх лимита %2$d</item>
+        <item quantity="other">удалено %1$d полос сверх лимита %2$d</item>
+    </plurals>
+    <plurals name="import_bands_clamped">
+        <item quantity="one">%d полоса округлена или ограничена диапазоном устройства</item>
+        <item quantity="few">%d полосы округлены или ограничены диапазоном устройства</item>
+        <item quantity="many">%d полос округлены или ограничены диапазоном устройства</item>
+        <item quantity="other">%d полос округлены или ограничены диапазоном устройства</item>
+    </plurals>
+    <string name="import_preamp_kept">преамп %1$s дБ выходит за пределы устройства и был сохранён; отправка заблокирована, пока значение не будет изменено</string>
+
+    <!-- Импорт EQ из файла -->
+    <string name="import_error_unreadable">Не удалось прочитать файл.</string>
+    <string name="import_error_not_content">Contour открывает только файлы, переданные системой (content://), а не прямые пути.</string>
+    <string name="import_error_too_big">Файл слишком большой для текста EQ (более 256 КБ).</string>
+    <string name="import_error_no_filters">В файле не найдено фильтров EQ. Contour читает .txt из squig.link, graph.hangout.audio, AutoEQ и Equalizer APO.</string>
+    <string name="import_error_is_backup">Это резервная копия Contour. Используйте «ВОССТАНОВИТЬ ИЗ КОПИИ» в разделе «ОТКРЫТЬ ФАЙЛ».</string>
+    <string name="import_nothing">НЕЧЕГО ИМПОРТИРОВАТЬ</string>
+    <string name="import_nothing_report">НЕЧЕГО ИМПОРТИРОВАТЬ - %1$s</string>
+    <plurals name="import_imported">
+        <item quantity="one">ИМПОРТИРОВАН %d ФИЛЬТР</item>
+        <item quantity="few">ИМПОРТИРОВАНО %d ФИЛЬТРА</item>
+        <item quantity="many">ИМПОРТИРОВАНО %d ФИЛЬТРОВ</item>
+        <item quantity="other">ИМПОРТИРОВАНО %d ФИЛЬТРОВ</item>
+    </plurals>
+    <plurals name="import_imported_report">
+        <item quantity="one">ИМПОРТИРОВАН %1$d ФИЛЬТР - %2$s</item>
+        <item quantity="few">ИМПОРТИРОВАНО %1$d ФИЛЬТРА - %2$s</item>
+        <item quantity="many">ИМПОРТИРОВАНО %1$d ФИЛЬТРОВ - %2$s</item>
+        <item quantity="other">ИМПОРТИРОВАНО %1$d ФИЛЬТРОВ - %2$s</item>
+    </plurals>
+
+    <!-- Стартовые профили -->
+    <string name="seed_bass_boost">УСИЛЕНИЕ БАСА</string>
+    <string name="seed_softer_vocals">МЯГЧЕ ВОКАЛ</string>
+    <string name="seed_treble_boost">УСИЛЕНИЕ ВЕРХОВ</string>
+    <string name="profile_default_name">ПРОФИЛЬ %1$d</string>
+    <string name="profile_from_dac">С ЦАП</string>
+
+    <!-- Ошибки ввода преампа -->
+    <string name="preamp_enter_number">Введите число</string>
+    <string name="preamp_enter_in_range">Введите значение в указанном выше диапазоне</string>
+    <string name="preamp_refusal_nearest">%1$s Ближайшее допустимое: %2$s.</string>
+
+    <!-- Профиль, считанный с ЦАПа -->
+    <plurals name="from_dac_notice">
+        <item quantity="one">С ЦАП: %1$d ФИЛЬТР</item>
+        <item quantity="few">С ЦАП: %1$d ФИЛЬТРА</item>
+        <item quantity="many">С ЦАП: %1$d ФИЛЬТРОВ</item>
+        <item quantity="other">С ЦАП: %1$d ФИЛЬТРОВ</item>
+    </plurals>
+    <plurals name="from_dac_notice_name">
+        <item quantity="one">С ЦАП %1$s: %2$d ФИЛЬТР</item>
+        <item quantity="few">С ЦАП %1$s: %2$d ФИЛЬТРА</item>
+        <item quantity="many">С ЦАП %1$s: %2$d ФИЛЬТРОВ</item>
+        <item quantity="other">С ЦАП %1$s: %2$d ФИЛЬТРОВ</item>
+    </plurals>
+    <plurals name="from_dac_notice_warning">
+        <item quantity="one">С ЦАП: %1$d ФИЛЬТР - %2$s</item>
+        <item quantity="few">С ЦАП: %1$d ФИЛЬТРА - %2$s</item>
+        <item quantity="many">С ЦАП: %1$d ФИЛЬТРОВ - %2$s</item>
+        <item quantity="other">С ЦАП: %1$d ФИЛЬТРОВ - %2$s</item>
+    </plurals>
+    <plurals name="from_dac_notice_name_warning">
+        <item quantity="one">С ЦАП %1$s: %2$d ФИЛЬТР - %3$s</item>
+        <item quantity="few">С ЦАП %1$s: %2$d ФИЛЬТРА - %3$s</item>
+        <item quantity="many">С ЦАП %1$s: %2$d ФИЛЬТРОВ - %3$s</item>
+        <item quantity="other">С ЦАП %1$s: %2$d ФИЛЬТРОВ - %3$s</item>
+    </plurals>
+    <string name="from_dac_rejected">С ЦАП: %1$s</string>
+    <string name="dac_import_not_exact">Этот EQ на ЦАПе использует фильтры, которые Contour не может точно редактировать, поэтому он доступен только для просмотра.</string>
+
+    <!-- Ошибки USB -->
+    <string name="failure_no_answer">ЦАП не ответил. Отключите его, подключите снова и повторите попытку.</string>
+    <string name="failure_mismatch">ЦАП вернул данные, отличающиеся от отправленных. Отправьте ещё раз.</string>
+    <string name="failure_gone">ЦАП был отключён или заменён. Подключите его и попробуйте снова.</string>
+    <string name="failure_slot">ЦАП переключился не на тот слот. Попробуйте снова.</string>
+    <string name="failure_slot_numbers">ЦАП сообщает о слоте %1$d вместо слота %2$d. Попробуйте снова.</string>
+    <string name="failure_generic">Не удалось связаться с ЦАП. Отключите его, подключите снова и повторите попытку.</string>
+    <string name="failure_note_slot_name">EQ записан на ЦАП, но устройство не подтвердило имя слота.</string>
+    <string name="failure_note_small_difference">EQ записан на ЦАП, но при проверке обнаружилось небольшое расхождение.</string>
+
+    <!-- Ошибки операций ЦАП -->
+    <string name="error_switch_failed">ошибка переключения: %1$s</string>
+    <string name="error_rename_failed">ошибка переименования: %1$s</string>
+    <string name="error_read_failed">ошибка чтения: %1$s</string>
+    <string name="error_test_write_failed">ошибка тестовой записи: %1$s</string>
+    <string name="error_restore_flat_failed">ошибка сброса в ноль: %1$s</string>
+
+    <!-- Причины сбоя отправки / A/B -->
+    <string name="send_reason_unknown">Неизвестная причина</string>
+    <string name="reason_no_dac">НЕТ ЦАП</string>
+    <string name="reason_no_permission">НЕТ ДОСТУПА</string>
+    <string name="reason_dac_busy">ЦАП ЗАНЯТ</string>
+    <string name="reason_dac_detached">ЦАП ОТКЛЮЧЁН</string>
+    <string name="reason_dac_state_unknown">СОСТОЯНИЕ ЦАП НЕИЗВЕСТНО</string>
+    <string name="ab_unavailable">A/B недоступно на %1$s</string>
+    <string name="ab_blocked">A/B заблокировано: одна из полос на ЦАПе не соответствует формату, поэтому A нельзя восстановить. Ничего не изменено.</string>
+    <string name="reason_not_confirmed_timeout">НЕ ПОДТВЕРЖДЕНО: ЦАП не вернулся за %1$d с; отключите и подключите его снова, затем нажмите для чтения</string>
+    <string name="reason_not_confirmed_permission">НЕ ПОДТВЕРЖДЕНО: доступ к USB не был выдан за %1$d с; отключите и подключите ЦАП снова, затем нажмите для чтения</string>
+    <string name="reason_not_confirmed_silent">НЕ ПОДТВЕРЖДЕНО: ЦАП снова на USB, но не отвечает; отключите и подключите его снова, затем нажмите для чтения</string>
+
+    <!-- Ошибки сброса к заводским настройкам -->
+    <string name="reset_failure_busy_nothing_sent">Contour всё ещё работает с ЦАП. Ничего не отправлено.</string>
+    <string name="reset_failure_no_dac">НЕТ ЦАП. Ничего не отправлено.</string>
+    <string name="reset_failure_no_permission">НЕТ ДОСТУПА. Ничего не отправлено.</string>
+    <string name="reset_failure_not_replugged">ЦАП не был отключён и подключён заново. Переподключите его, затем запишите сохранённую копию обратно.</string>
+    <string name="reset_failure_not_replugged_kept">ЦАП не был отключён и подключён заново. Переподключите его, затем запишите сохранённую копию обратно; копия сохранена.</string>
+    <string name="reset_failure_read_after">Не удалось считать ЦАП после сброса. Переподключите его и считайте снова.</string>
+    <string name="reset_failure_not_connected_kept">ЦАП не подключён. Подключите его и попробуйте снова; копия сохранена.</string>
+    <string name="reset_failure_busy_kept">Contour всё ещё работает с ЦАП. Попробуйте через мгновение; копия сохранена.</string>
+    <string name="reset_failure_copy_inexact_names">Копию ЦАП невозможно сохранить точно (в имени слота есть пробел или нестандартный символ).</string>
+    <string name="reset_failure_copy_inexact">Копию ЦАП невозможно сохранить точно.</string>
+    <string name="reset_failure_copy_unsaved">Не удалось сохранить копию ЦАП на телефоне.</string>
+    <string name="reset_failure_copy_unconfirmed">Contour не смог подтвердить, что ЦАП вернулся в исходный слот USER. Новая копия сохранена отдельно как неподтверждённая. Переподключите ЦАП и проверьте слот перед новой попыткой.</string>
+
+    <!-- Статус подключения -->
+    <string name="status_busy">ЗАНЯТ</string>
+    <string name="status_tap_to_connect">ПОДКЛЮЧИТЬ</string>
+    <string name="status_no_dac">НЕТ ЦАП</string>
+    <string name="status_connected">ПОДКЛЮЧЁН</string>
+    <string name="status_test">ТЕСТ</string>
+    <string name="status_new_dac">НОВЫЙ ЦАП</string>
+    <string name="status_usb_audio">USB АУДИО</string>
+
+    <!-- Отчёт о неподдерживаемом ЦАП -->
+    <string name="rejected_title">CONTOUR НЕ МОЖЕТ ДОБАВИТЬ ЭТОТ ЦАП</string>
+    <string name="rejected_prompt">Нашли приложение, которое меняет его EQ? Напишите его название в обращении:</string>
+    <string name="report_card_status">ПОКА НЕ ПОДДЕРЖИВАЕТСЯ CONTOUR</string>
+    <string name="report_card_action">ДОБАВИТЬ</string>
+    <string name="report_card_owed">ТЕСТ НЕ ЗАВЕРШЁН</string>
+    <string name="report_card_restore">ВЕРНУТЬ EQ</string>
+    <string name="report_title">СООБЩИТЬ ОБ ЭТОМ ЦАП</string>
+    <string name="report_row_name">НАЗВАНИЕ</string>
+    <string name="report_row_maker">ПРОИЗВОДИТЕЛЬ</string>
+    <string name="report_row_usb_id">USB ID</string>
+    <string name="report_row_usb_name">ИМЯ USB</string>
+    <string name="report_row_eq_control">УПРАВЛЕНИЕ EQ</string>
+    <string name="report_row_phone">ТЕЛЕФОН</string>
+    <string name="report_row_contour">CONTOUR</string>
+    <string name="report_eq_hid_reports">HID · отчёты %1$d байт</string>
+    <string name="report_eq_hid">HID</string>
+    <string name="report_eq_buttons">Только кнопки</string>
+    <string name="report_eq_none">Нет интерфейса HID</string>
+    <string name="report_row_chip">ЧИП</string>
+    <string name="report_check">ПРОВЕРИТЬ</string>
+    <string name="report_chip_not_checked">Не проверен</string>
+    <string name="report_chip_answers">%1$s · отвечает</string>
+    <string name="report_chip_version">%1$s · версия %2$s</string>
+    <string name="report_chip_shape">Похож на %1$s · нет ответа</string>
+    <string name="report_chip_none">Неизвестный чип</string>
+    <string name="report_send">ОТПРАВИТЬ ОТЧЁТ</string>
+    <string name="report_open_page">ОТКРЫТЬ СТРАНИЦУ ОТЧЁТА</string>
+    <string name="report_copy">КОПИРОВАТЬ</string>
+    <string name="report_copied">Отчёт скопирован</string>
+    <string name="report_no_browser">Браузер не найден. Используйте «КОПИРОВАТЬ».</string>
+    <string name="report_link_shared">Страница отчёта не открылась. Ссылка передана в меню «Поделиться».</string>
+
+    <!-- Добавление и тест нового ЦАП -->
+    <string name="add_reading">ЧТЕНИЕ EQ С ВАШЕГО ЦАП</string>
+    <plurals name="add_bands">
+        <item quantity="one">%1$d ПОЛОСА</item>
+        <item quantity="few">%1$d ПОЛОСЫ</item>
+        <item quantity="many">%1$d ПОЛОС</item>
+        <item quantity="other">%1$d ПОЛОС</item>
+    </plurals>
+    <string name="add_test">ТЕСТ EQ</string>
+    <string name="add_step_saved">СОХРАНИТЬ ВАШ EQ</string>
+    <string name="add_step_sent">ОТПРАВИТЬ ТЕСТОВЫЙ EQ</string>
+    <string name="add_step_back">ВЕРНУТЬ ВАШ EQ</string>
+    <string name="add_works">EQ РАБОТАЕТ</string>
+    <string name="add_row_bands">ПОЛОСЫ</string>
+    <string name="add_read_dac">ПОВТОРИТЬ</string>
+    <string name="add_to_contour">ДОБАВИТЬ В CONTOUR</string>
+    <string name="add_own_risk">Разработчик не тестировал этот ЦАП. Он может перестать работать или заиграть слишком громко, поэтому начинайте с низкой громкости. Вы используете его на свой страх и риск; в пределах, допускаемых законом, разработчик не несёт ответственности за возможный ущерб.</string>
+    <string name="add_restore">ВОССТАНОВИТЬ EQ</string>
+    <string name="add_details">ПОДРОБНЕЕ</string>
+    <string name="test_card_kept">EQ СОХРАНИЛСЯ ПОСЛЕ ОТКЛЮЧЕНИЯ</string>
+    <string name="test_card_lost">EQ СБРОСИЛСЯ ПОСЛЕ ОТКЛЮЧЕНИЯ</string>
+    <string name="test_card_action">ОТЧЁТ</string>
+    <string name="test_card_not_opened">Не удалось открыть страницу отчёта.</string>
+    <string name="test_guide_unplug">EQ записан на ЦАП. Отключите его сейчас и подключите обратно, разрешив доступ по USB, если Android спросит. Contour снова считает его и проверит, сохранился ли EQ.</string>
+    <string name="test_guide_report_kept">Нажмите «ОТЧЁТ» и отправьте данные на открывшейся странице, чтобы этот ЦАП добавили в список поддерживаемых.</string>
+    <string name="test_guide_report_lost">Нажмите «ОТЧЁТ» и отправьте данные на открывшейся странице, чтобы разработчик увидел поведение ЦАП.</string>
+    <string name="test_dac_remove">УДАЛИТЬ ИЗ CONTOUR</string>
+    <string name="answer_model_label">МОДЕЛЬ (как на коробке)</string>
+    <string name="answer_maker_label">ФИРМЕННОЕ ПРИЛОЖЕНИЕ С EQ</string>
+    <string name="answer_maker_placeholder">Название приложения или сайт</string>
+    <string name="tone_text">Убавьте громкость. Нажмите на каждый тон и выберите тот, который звучит заметно тише.</string>
+    <string name="tone_play_500">500</string>
+    <string name="tone_play_1000">1000</string>
+    <string name="tone_play_2000">2000</string>
+    <string name="tone_choice_500">500 Гц</string>
+    <string name="tone_choice_1000">1000 Гц</string>
+    <string name="tone_choice_2000">2000 Гц</string>
+    <string name="tone_choice_none">НЕТ РАЗНИЦЫ</string>
+    <string name="test_step_read">СЧИТАТЬ EQ</string>
+    <string name="test_step_test">ТЕСТ EQ</string>
+    <string name="test_step_send">ОТПРАВИТЬ ПРОФИЛЬ УДЕРЖАНИЕМ</string>
+    <string name="test_step_replug">ОТКЛЮЧИТЬ И ПОДКЛЮЧИТЬ СНОВА</string>
+    <string name="test_step_report">ОТПРАВИТЬ ОТЧЁТ</string>
+    <string name="add_unknown_chip">CONTOUR ПОКА НЕ ЗНАЕТ ЭТОТ ЧИП</string>
+    <string name="add_no_answer">ЭТОТ ЦАП НЕ ОТВЕТИЛ</string>
+    <string name="add_not_read_back">ТЕСТ EQ НЕ ПРОЙДЕН</string>
+    <string name="add_no_access">CONTOUR НУЖЕН ДОСТУП К ЭТОМУ USB-ЦАП</string>
+    <string name="add_not_back">ТЕСТ НЕ ЗАВЕРШЁН.\nCONTOUR ВСЁ ЕЩЁ ХРАНИТ ВАШ EQ.</string>
+    <string name="add_unreadable">CONTOUR НЕ СМОГ СЧИТАТЬ ЭТОТ ЦАП</string>
+    <string name="add_check_mic_access">ДОСТУП К USB ЗАБЛОКИРОВАН. ПРОВЕРЬТЕ РАЗРЕШЕНИЕ НА МИКРОФОН В НАСТРОЙКАХ ANDROID.</string>
+    <string name="action_clear_eq">СБРОС EQ</string>
+
+    <!-- Параметры полос -->
+    <string name="param_freq">ЧАСТОТА</string>
+    <string name="param_gain">УСИЛ.</string>
+    <string name="param_q">Q</string>
+    <string name="param_preamp">ПРЕАМП</string>
+    <string name="slider_description">Ползунок %1$s</string>
+
+    <!-- Нижняя кнопка отправки -->
+    <string name="hold_send">УДЕРЖИВАЙТЕ ДЛЯ ОТПРАВКИ</string>
+    <string name="hold_confirm_title">ОТПРАВИТЬ НА ЦАП?</string>
+    <string name="hold_confirm_question">Отправить %1$s в %2$s на %3$s?</string>
+    <string name="action_send">ОТПРАВИТЬ</string>
+    <string name="hold_saving">ЗАПИСЬ НА ЦАП</string>
+    <string name="hold_on_dac">НА ЦАП · МОЖНО ОТКЛЮЧАТЬ</string>
+    <string name="hold_failed">ОШИБКА - УДЕРЖИВАЙТЕ ДЛЯ ПОВТОРА</string>
+    <string name="hold_tap_to_connect">НАЖМИТЕ ДЛЯ ПОДКЛЮЧЕНИЯ</string>
+    <string name="hold_tap_to_read">НАЖМИТЕ ДЛЯ ЧТЕНИЯ ЦАП</string>
+    <string name="hold_no_dac">НЕТ ЦАП</string>
+    <string name="hold_choose_slot">ВЫБЕРИТЕ СЛОТ</string>
+
+    <!-- Экран настройки EQ -->
+    <string name="tune_title">НАСТРОЙКА</string>
+    <string name="tune_no_profile">НЕТ ПРОФИЛЯ\nСвайпните в Библиотеку, чтобы выбрать или создать профиль.</string>
+    <string name="tune_on_dac_marker">НА ЦАП</string>
+    <string name="tune_undo">отменить</string>
+    <string name="tune_redo">повторить</string>
+    <string name="tune_add_band">добавить полосу</string>
+    <string name="tune_delete_band">удалить выбранную полосу</string>
+
+    <!-- Типы фильтров -->
+    <string name="filter_peak">PEAK</string>
+    <string name="filter_low_shelf">LOW SHELF</string>
+    <string name="filter_high_shelf">HIGH SHELF</string>
+    <string name="filter_high_pass">HIGH PASS</string>
+    <string name="filter_low_pass">LOW PASS</string>
+    <string name="filter_band_pass">BAND PASS</string>
+    <string name="filter_all_pass">ALL PASS</string>
+
+    <!-- Преамп -->
+    <string name="tune_preamp_auto">АВТО</string>
+    <string name="tune_preamp_invalid_eq">НЕВЕРНЫЙ EQ</string>
+    <string name="tune_auto_preamp_refusal">АВТО-ПРЕАМП: %1$s</string>
+    <string name="tune_preamp_outside_range">%1$s %2$s дБ вне диапазона устройства. Нажмите на число, чтобы ввести новое, или включите АВТО.</string>
+
+    <!-- Прерванная отправка и Bluetooth -->
+    <string name="tune_send_interrupted_read_again">ОТПРАВКА ПРЕРВАНА - ЦАП считан заново и показывает текущее состояние; EQ может быть неполным. Нажмите, чтобы скрыть. (%1$s)</string>
+    <string name="tune_send_interrupted">ОТПРАВКА ПРЕРВАНА - на ЦАП может быть неполный EQ. Подключите его снова для повторного чтения. Нажмите, чтобы скрыть. (%1$s)</string>
+    <string name="bt_refused">%1$s не принимает управление по Bluetooth: возможно, к нему подключён FiiO Control или устройство зависло. Выключите его, подождите минуту и включите снова — Contour подключится сам.</string>
+    <string name="tune_send_blocked">ОТПРАВКА ЗАБЛОКИРОВАНА: %1$s (сохранённые значения не изменены)</string>
+
+    <!-- Слоты -->
+    <string name="tune_slot_remembered">%1$s: %2$s</string>
+    <string name="tune_slot_fallback_label">СЛОТ %1$d</string>
+    <string name="tune_slot_user">USER</string>
+    <string name="tune_rename_title">ПЕРЕИМЕНОВАТЬ %1$s</string>
+    <string name="tune_rename_field_label">ИМЯ, ДО %1$d: A-Z 0-9</string>
+    <string name="action_rename">ПЕРЕИМЕНОВАТЬ</string>
+    <string name="action_cancel">ОТМЕНА</string>
+
+    <!-- Примечания -->
+    <string name="tune_returned_note">Отправлено в индекс EQ %1$d. ЦАП был на индексе %2$d.</string>
+    <string name="tune_return_to_index">ВЕРНУТЬСЯ К ИНДЕКСУ %1$d</string>
+    <string name="tune_allegro_note" formatted="false">Contour настраивает этот ЦАП под 48 кГц; на 44.1 кГц каждая полоса звучит примерно на 8 % ниже.</string>
+    <string name="tune_verifying_save">Сохранено. Ожидание переподключения ЦАП и проверка чтения.</string>
+
+    <!-- Кнопка A/B -->
+    <string name="tune_ab">A/B</string>
+    <string name="tune_ab_eq_off">EQ ВЫКЛ</string>
+    <string name="tune_ab_preamp_kept">ПРЕАМП СОХРАНЁН</string>
+
+    <!-- Загрузка и сохранение -->
+    <string name="app_loading_library">ЗАГРУЗКА БИБЛИОТЕКИ…</string>
+    <string name="app_library_load_error">НЕ УДАЛОСЬ ПРОЧИТАТЬ БИБЛИОТЕКУ. ВАШИ ФАЙЛЫ НЕ ИЗМЕНЕНЫ.</string>
+    <string name="app_retry_loading">ПОВТОРИТЬ ЗАГРУЗКУ</string>
+    <string name="app_not_saved">НЕ СОХРАНЕНО - ПРОВЕРЬТЕ ПАМЯТЬ</string>
+    <string name="app_saving_delete">УДАЛЕНИЕ…</string>
+
+    <!-- Общие кнопки -->
+    <string name="action_undo">ОТМЕНИТЬ</string>
+    <string name="action_retry">ПОВТОРИТЬ</string>
+    <string name="action_ok">ОК</string>
+
+    <!-- Нижняя панель навигации -->
+    <string name="page_dac">ЦАП</string>
+    <string name="page_eq">EQ</string>
+    <string name="page_library">БИБЛИОТЕКА</string>
+    <string name="page_description_dac">страница цап</string>
+    <string name="page_description_tune">страница настройки</string>
+    <string name="page_description_library">страница библиотеки</string>
+
+    <!-- Библиотека -->
+    <string name="library_deleted">УДАЛЁН %1$s</string>
+    <string name="library_deleted_header">УДАЛЁННЫЕ</string>
+    <string name="library_in_deleted">%1$s НАХОДИТСЯ В УДАЛЁННЫХ. ВОССТАНОВИТЕ ЕГО В БИБЛИОТЕКЕ.</string>
+    <string name="library_erase_all">ОЧИСТИТЬ ВСЁ</string>
+    <string name="library_erase">УДАЛИТЬ</string>
+    <plurals name="library_erase_title">
+        <item quantity="one">УДАЛИТЬ %1$d ПРОФИЛЬ НАВСЕГДА?</item>
+        <item quantity="few">УДАЛИТЬ %1$d ПРОФИЛЯ НАВСЕГДА?</item>
+        <item quantity="many">УДАЛИТЬ %1$d ПРОФИЛЕЙ НАВСЕГДА?</item>
+        <item quantity="other">УДАЛИТЬ %1$d ПРОФИЛЕЙ НАВСЕГДА?</item>
+    </plurals>
+    <plurals name="library_erased">
+        <item quantity="one">УДАЛЁН %1$d ПРОФИЛЬ</item>
+        <item quantity="few">УДАЛЕНО %1$d ПРОФИЛЯ</item>
+        <item quantity="many">УДАЛЕНО %1$d ПРОФИЛЕЙ</item>
+        <item quantity="other">УДАЛЕНО %1$d ПРОФИЛЕЙ</item>
+    </plurals>
+
+    <!-- Диалог импорта -->
+    <string name="incoming_title">ИМПОРТИРОВАТЬ ФАЙЛ EQ?</string>
+    <string name="incoming_title_cannot">НЕВОЗМОЖНО ИМПОРТИРОВАТЬ</string>
+    <string name="incoming_import">ИМПОРТ</string>
+    <string name="incoming_default_name">Новый профиль</string>
+    <plurals name="incoming_summary">
+        <item quantity="one">%1$s: %2$d фильтр. Будет добавлен как новый профиль; остальные профили останутся без изменений.</item>
+        <item quantity="few">%1$s: %2$d фильтра. Будет добавлен как новый профиль; остальные профили останутся без изменений.</item>
+        <item quantity="many">%1$s: %2$d фильтров. Будет добавлен как новый профиль; остальные профили останутся без изменений.</item>
+        <item quantity="other">%1$s: %2$d фильтров. Будет добавлен как новый профиль; остальные профили останутся без изменений.</item>
+    </plurals>
+    <plurals name="incoming_summary_report">
+        <item quantity="one">%1$s: %2$d фильтр - %3$s. Будет добавлен как новый профиль; остальные профили останутся без изменений.</item>
+        <item quantity="few">%1$s: %2$d фильтра - %3$s. Будет добавлен как новый профиль; остальные профили останутся без изменений.</item>
+        <item quantity="many">%1$s: %2$d фильтров - %3$s. Будет добавлен как новый профиль; остальные профили останутся без изменений.</item>
+        <item quantity="other">%1$s: %2$d фильтров - %3$s. Будет добавлен как новый профиль; остальные профили останутся без изменений.</item>
+    </plurals>
+
+    <!-- Действия и настройки библиотеки -->
+    <string name="library_action_delete">УДАЛИТЬ</string>
+    <string name="library_action_delete_description">Удалить профиль</string>
+    <string name="library_action_restore_description">Восстановить профиль</string>
+    <string name="library_on_dac">НА ЦАП</string>
+    <string name="library_header_on_dac">%1$s %2$s</string>
+    <plurals name="on_dac_simplified_bands">
+        <item quantity="one">УПРОЩЕНО С %1$d ДО %2$d ПОЛОСЫ</item>
+        <item quantity="few">УПРОЩЕНО С %1$d ДО %2$d ПОЛОС</item>
+        <item quantity="many">УПРОЩЕНО С %1$d ДО %2$d ПОЛОС</item>
+        <item quantity="other">УПРОЩЕНО С %1$d ДО %2$d ПОЛОС</item>
+    </plurals>
+    <string name="on_dac_simplified">УПРОЩЕНО</string>
+    <string name="simplified_preview_max">МАКС. РАЗНИЦА %1$s дБ</string>
+    <string name="usb_attach_label">ОТКРЫВАТЬ CONTOUR ПРИ ПОДКЛЮЧЕНИИ ЦАП</string>
+    <string name="haptics_label">ВИБРООТКЛИК</string>
+    <string name="switch_on">ВКЛ</string>
+    <string name="switch_off">ВЫКЛ</string>
+    <string name="haptics_low">СЛАБЫЙ</string>
+    <string name="haptics_medium">СРЕДНИЙ</string>
+    <string name="haptics_high">СИЛЬНЫЙ</string>
+    <string name="library_reorder_profiles">ПОРЯДОК ПРОФИЛЕЙ</string>
+    <string name="library_backup">РЕЗЕРВНАЯ КОПИЯ</string>
+    <string name="library_restore_backup">ВОССТАНОВИТЬ ИЗ КОПИИ</string>
+    <string name="library_drag_to_reorder">ПЕРЕТАЩИТЕ ДЛЯ СОРТИРОВКИ</string>
+    <string name="library_search_profiles">Поиск профилей</string>
+    <string name="library_clear_search">Очистить поиск</string>
+    <string name="library_no_matches">ПРОФИЛИ НЕ НАЙДЕНЫ</string>
+    <string name="library_move_up">Переместить вверх</string>
+    <string name="library_move_down">Переместить вниз</string>
+    <string name="library_about">О ПРОГРАММЕ · ПРИВАТНОСТЬ · ЛИЦЕНЗИИ</string>
+    <string name="library_see_more">подробнее:</string>
+    <string name="library_row_new">Новый профиль</string>
+    <string name="library_row_archived">%1$s, удалён. Нажмите для восстановления.</string>
+    <string name="library_row_normal">%1$s. Свайпните в любую сторону для удаления.</string>
+    <string name="library_row_create">Создать профиль</string>
+    <string name="library_row_select">Выбрать профиль</string>
+    <string name="library_row_edit">Редактировать профиль</string>
+
+    <!-- О программе -->
+    <string name="licences_title">О ПРОГРАММЕ И ЛИЦЕНЗИЯХ</string>
+    <string name="action_close">ЗАКРЫТЬ</string>
+    <string name="licences_not_found">(не найдено в этой сборке)</string>
+    <string name="licences_about">Contour %1$s\nCopyright 2026 Chronosaur. Лицензия Apache License 2.0.\nИсходный код: %2$s\nНеофициальное приложение — не связано с CrinEar или другими упомянутыми брендами.</string>
+    <string name="soundblooms_about">Характеристики ЦАП и обзоры аудиотехники от автора Contour: soundblooms.com</string>
+    <string name="dac_soundblooms_label">ХАРАКТЕРИСТИКИ ЭТОГО ЦАП</string>
+
+    <!-- Настройки ЦАП -->
+    <string name="dac_settings_header">НАСТРОЙКИ ЦАП</string>
+    <string name="dac_no_reply">НЕТ ОТВЕТА</string>
+    <string name="dac_read_only">ТОЛЬКО ЧТЕНИЕ</string>
+    <string name="dac_balance_center">ЦЕНТР</string>
+    <string name="dac_balance_left">Л %1$d</string>
+    <string name="dac_balance_right">П %1$d</string>
+    <string name="dac_footer_tap_to_connect">НАЖМИТЕ ДЛЯ ПОДКЛЮЧЕНИЯ</string>
+    <string name="dac_footer_reading">ЧТЕНИЕ ЦАП</string>
+    <string name="dac_not_sent_read_only">Не отправлено — %1$s доступно только для чтения в Contour</string>
+    <string name="dac_not_set_reads">Не задано — %1$s возвращает %2$s</string>
+    <string name="dac_change_not_confirmed">Изменение не подтверждено</string>
+    <string name="dac_not_set_busy">Не задано — %1$s занят</string>
+    <string name="dac_not_set_not_quiet">Не задано — закройте другие плееры, включите громкость будильника, отключите «Не беспокоить», затем измените %1$s</string>
+    <string name="dac_not_set_not_quiet_no_alarm">Не задано — закройте другие плееры, затем измените %1$s</string>
+    <string name="dac_max_volume_send_first">Не задано — сначала отправьте профиль на %1$s</string>
+    <string name="dac_max_volume_note">ДЛЯ ВСЕХ ПРОФИЛЕЙ · ХРАНИТСЯ В ЦАП</string>
+    <string name="dac_factory_reset">СБРОС К ЗАВОДСКИМ</string>
+    <string name="dac_factory_reset_detail">СОХРАНЯЕТ КОПИЮ, ЗАТЕМ СБРАСЫВАЕТ</string>
+
+    <!-- Редактирование профиля -->
+    <string name="edit_title">РЕДАКТИРОВАТЬ ПРОФИЛЬ</string>
+    <string name="edit_name">НАЗВАНИЕ</string>
+    <string name="edit_headphones">НАУШНИКИ / АКУСТИКА</string>
+    <string name="edit_icon">ИКОНКА</string>
+    <string name="edit_share">ПОДЕЛИТЬСЯ</string>
+    <string name="edit_save_txt">СОХРАНИТЬ .TXT</string>
+    <string name="edit_cannot_share">Нельзя поделиться: авто-преамп недоступен для неверного EQ</string>
+    <string name="edit_duplicate">ДУБЛИРОВАТЬ</string>
+
+    <!-- Иконки профилей -->
+    <string name="profile_icon_moon">луна</string>
+    <string name="profile_icon_in_ear">внутриканальные</string>
+    <string name="profile_icon_headphones">наушники</string>
+    <string name="profile_icon_wave">волна</string>
+    <string name="profile_icon_leaf">лист</string>
+    <string name="profile_icon_mountain">гора</string>
+    <string name="profile_icon_sun">солнце</string>
+    <string name="profile_icon_flame">огонь</string>
+    <string name="profile_icon_drop">капля</string>
+    <string name="profile_icon_star">звезда</string>
+    <string name="profile_icon_bolt">молния</string>
+    <string name="profile_icon_circle">круг</string>
+    <string name="profile_icon_triangle">треугольник</string>
+    <string name="profile_icon_note">нота</string>
+    <string name="profile_icon_speaker">колонка</string>
+    <string name="profile_icon_snowflake">снежинка</string>
+    <string name="profile_icon_coffee">кофе</string>
+    <string name="profile_icon_eye">глаз</string>
+    <string name="profile_icon_anchor">якорь</string>
+    <string name="profile_icon_spiral">спираль</string>
+    <string name="profile_icon_earbuds">вкладыши</string>
+    <string name="profile_icon_mic">микрофон</string>
+    <string name="profile_icon_jack">джек</string>
+    <string name="profile_icon_car">машина</string>
+    <string name="profile_icon_phone">телефон</string>
+    <string name="profile_icon_computer">компьютер</string>
+    <string name="profile_icon_tuning_fork">камертон</string>
+    <string name="profile_icon_vinyl">винил</string>
+    <string name="profile_icon_guitar">гитара</string>
+    <string name="profile_icon_keys">клавиши</string>
+    <string name="profile_icon_cassette">кассета</string>
+    <string name="profile_icon_drum">барабан</string>
+    <string name="profile_icon_trumpet">труба</string>
+    <string name="profile_icon_metronome">метроном</string>
+    <string name="profile_icon_radio">радио</string>
+    <string name="profile_icon_game">игра</string>
+    <string name="profile_icon_film">фильм</string>
+    <string name="profile_icon_train">поезд</string>
+    <string name="profile_icon_plane">самолёт</string>
+    <string name="profile_icon_dumbbell">гантель</string>
+    <string name="profile_icon_book">книга</string>
+    <string name="profile_icon_heart">сердце</string>
+    <string name="profile_icon_cloud">облако</string>
+    <string name="profile_icon_gem">кристалл</string>
+
+    <!-- Создание нового профиля -->
+    <string name="new_title">НОВЫЙ ПРОФИЛЬ</string>
+    <string name="new_flat">ПЛОСКИЙ (FLAT)</string>
+    <string name="new_flat_detail">Одна полоса на 1 кГц — перетащите её или добавьте новые</string>
+    <string name="new_paste">ВСТАВИТЬ</string>
+    <string name="new_paste_empty">В буфере обмена нет текста APO, AutoEQ или EQ by Ear</string>
+    <plurals name="new_paste_filters">
+        <item quantity="one">%d фильтр из буфера обмена</item>
+        <item quantity="few">%d фильтра из буфера обмена</item>
+        <item quantity="many">%d фильтров из буфера обмена</item>
+        <item quantity="other">%d фильтров из буфера обмена</item>
+    </plurals>
+    <plurals name="new_paste_filters_report">
+        <item quantity="one">%1$d фильтр из буфера обмена - %2$s</item>
+        <item quantity="few">%1$d фильтра из буфера обмена - %2$s</item>
+        <item quantity="many">%1$d фильтров из буфера обмена - %2$s</item>
+        <item quantity="other">%1$d фильтров из буфера обмена - %2$s</item>
+    </plurals>
+    <string name="new_open_file">ОТКРЫТЬ ФАЙЛ</string>
+    <string name="new_open_file_reading">Чтение файла...</string>
+    <string name="new_open_file_detail">Файл .txt из squig.link, graph.hangout.audio или AutoEQ</string>
+    <string name="new_restore_backup_detail">Все профили из файла резервной копии Contour будут добавлены в библиотеку</string>
+    <string name="new_from_dac">С ЦАП</string>
+    <string name="new_from_dac_warning">ВНИМАНИЕ: %1$s</string>
+    <string name="new_from_dac_detail">Копирует текущий EQ из памяти ЦАП. Возможны небольшие округления.</string>
+    <string name="new_from_dac_connect">Сначала подключите ЦАП</string>
+
+    <!-- Редактор чисел -->
+    <string name="value_auto_unavailable">Авто-преамп недоступен для неверного EQ. Сначала исправьте настройки полок.</string>
+    <string name="value_title_band">ПОЛОСА %1$d - %2$s</string>
+    <string name="value_range_freq">20 - 20 000 Гц</string>
+    <string name="value_range_gain">%1$s - +%2$s дБ</string>
+    <string name="value_range_q">0.10 - 10.00</string>
+    <string name="value_range_q_shelf">%1$s - %2$s</string>
+    <string name="value_range_preamp_whole">%1$s - %2$s дБ, целые дБ</string>
+    <string name="value_range_preamp_step">%1$s - +%2$s дБ, шаг %3$s</string>
+    <string name="value_enter_valid_number">Введите корректное число</string>
+    <string name="value_saved_as_whole_db">Сохранено как %1$s — этот ЦАП поддерживает только целые дБ, поэтому Contour округляет вниз (никогда не громче).</string>
+    <string name="value_sign">+/-</string>
+    <string name="action_done">ГОТОВО</string>
+
+    <!-- Меню полосы -->
+    <string name="band_title">ПОЛОСА %1$d</string>
+    <string name="band_bypass">ОТКЛЮЧИТЬ</string>
+    <string name="band_enable">ВКЛЮЧИТЬ</string>
+    <string name="band_delete">УДАЛИТЬ</string>
+
+    <string name="send_failed_title">ОШИБКА ОТПРАВКИ</string>
+
+    <!-- Сброс к заводским -->
+    <string name="reset_erase_note_walkplay">Сброс вернёт EQ к заводским полосам и 0 дБ и может стереть другие настройки. Contour сначала сохранит копию всех полос, преампа и доступных параметров, а затем предложит записать их обратно.</string>
+    <string name="reset_erase_note_fiio">Сброс может стереть слоты USER с их именами и настройки ЦАП. Contour сначала сохранит копию всего этого, а затем предложит записать обратно.</string>
+    <string name="reset_keep_plugged_walkplay">Не отключайте ЦАП, пока Contour не сообщит о завершении сброса.</string>
+    <string name="reset_keep_plugged_fiio">Не отключайте ЦАП, пока Contour не попросит переподключить его после сброса.</string>
+    <string name="reset_confirm">СОХРАНИТЬ КОПИЮ И СБРОСИТЬ</string>
+    <string name="reset_step_copy">ЧТЕНИЕ ЦАП И СОХРАНЕНИЕ КОПИИ</string>
+    <string name="reset_step_send">ОТПРАВКА СБРОСА</string>
+    <string name="reset_step_replug">ОТКЛЮЧИТЕ ЦАП И ПОДКЛЮЧИТЕ СНОВА</string>
+    <string name="reset_step_wait">ОЖИДАНИЕ ПОДКЛЮЧЕНИЯ ЦАП</string>
+    <string name="reset_step_read">ЧТЕНИЕ ЦАП ПОСЛЕ СБРОСА</string>
+    <string name="reset_replug_note">После переподключения кабеля подтвердите, что это тот же самый ЦАП.</string>
+    <string name="reset_reconnected">Я ПОДКЛЮЧИЛ ТОТ ЖЕ ЦАП</string>
+    <string name="reset_compare_copy">СРАВНИТЬ С КОПИЕЙ</string>
+    <string name="reset_differences">Сохранённая копия → подключённый ЦАП</string>
+    <string name="reset_do_not_unplug">Не отключайте ЦАП.</string>
+    <string name="reset_stop_waiting">ОСТАНОВИТЬ ОЖИДАНИЕ</string>
+    <string name="reset_sent_title">СБРОС ОТПРАВЛЕН</string>
+    <string name="reset_unchanged">Данные ЦАП совпадают с копией: сброс мог не сработать или ничего не стёр.</string>
+    <string name="reset_changed">Сброс изменил:</string>
+    <string name="reset_copy_saved_before">Копия до сброса сохранена на телефоне (%1$s).</string>
+    <string name="reset_copy_saved">Копия ЦАП сохранена на телефоне (%1$s).</string>
+    <string name="reset_write_back">ЗАПИСАТЬ КОПИЮ ОБРАТНО</string>
+    <string name="reset_restoring_title">ЗАПИСЬ КОПИИ ОБРАТНО</string>
+    <string name="reset_restoring_walkplay">Полосы, преамп и настройки по очереди. Не отключайте ЦАП.</string>
+    <string name="reset_restoring_fiio">Имена слотов, EQ и настройки по очереди. Не отключайте ЦАП.</string>
+    <string name="reset_restored_title">КОПИЯ ЗАПИСАНА ОБРАТНО</string>
+    <string name="reset_restored_partial_title">КОПИЯ ЗАПИСАНА НЕ ПОЛНОСТЬЮ</string>
+    <string name="reset_restored_ok">Все слоты и настройки считаны без расхождений.</string>
+    <string name="reset_restored_partial">Не всё считалось так, как было сохранено:</string>
+    <string name="reset_stopped_title">СБРОС ОСТАНОВЛЕН</string>
+    <string name="reset_stopped_sent">Команда сброса уже была отправлена.</string>
+    <string name="reset_stopped_not_sent">Команда сброса не отправлялась.</string>
+    <string name="reset_stopped_nothing_sent">На ЦАП ничего не отправлялось.</string>
+
+    <!-- Сохранение и резервные копии -->
+    <string name="save_txt_saved">ФАЙЛ СОХРАНЁН</string>
+    <string name="save_txt_failed">НЕ УДАЛОСЬ СОХРАНИТЬ ФАЙЛ</string>
+    <plurals name="backup_saved">
+        <item quantity="one">КОПИЯ СОХРАНЕНА: %d ПРОФИЛЬ</item>
+        <item quantity="few">КОПИЯ СОХРАНЕНА: %d ПРОФИЛЯ</item>
+        <item quantity="many">КОПИЯ СОХРАНЕНА: %d ПРОФИЛЕЙ</item>
+        <item quantity="other">КОПИЯ СОХРАНЕНА: %d ПРОФИЛЕЙ</item>
+    </plurals>
+    <string name="backup_failed">НЕ УДАЛОСЬ СОХРАНИТЬ КОПИЮ</string>
+    <string name="backup_too_big">БИБЛИОТЕКА СЛИШКОМ ВЕЛИКА ДЛЯ КОПИИ</string>
+
+    <plurals name="restore_added">
+        <item quantity="one">ДОБАВЛЕН %d ПРОФИЛЬ ИЗ КОПИИ</item>
+        <item quantity="few">ДОБАВЛЕНО %d ПРОФИЛЯ ИЗ КОПИИ</item>
+        <item quantity="many">ДОБАВЛЕНО %d ПРОФИЛЕЙ ИЗ КОПИИ</item>
+        <item quantity="other">ДОБАВЛЕНО %d ПРОФИЛЕЙ ИЗ КОПИИ</item>
+    </plurals>
+    <plurals name="restore_added_report">
+        <item quantity="one">ДОБАВЛЕН %1$d ПРОФИЛЬ ИЗ КОПИИ - %2$s</item>
+        <item quantity="few">ДОБАВЛЕНО %1$d ПРОФИЛЯ ИЗ КОПИИ - %2$s</item>
+        <item quantity="many">ДОБАВЛЕНО %1$d ПРОФИЛЕЙ ИЗ КОПИИ - %2$s</item>
+        <item quantity="other">ДОБАВЛЕНО %1$d ПРОФИЛЕЙ ИЗ КОПИИ - %2$s</item>
+    </plurals>
+    <plurals name="restore_already">
+        <item quantity="one">%d уже в библиотеке</item>
+        <item quantity="few">%d уже в библиотеке</item>
+        <item quantity="many">%d уже в библиотеке</item>
+        <item quantity="other">%d уже в библиотеке</item>
+    </plurals>
+    <plurals name="restore_unreadable">
+        <item quantity="one">%d не удалось прочитать</item>
+        <item quantity="few">%d не удалось прочитать</item>
+        <item quantity="many">%d не удалось прочитать</item>
+        <item quantity="other">%d не удалось прочитать</item>
+    </plurals>
+    <string name="restore_nothing_new">НИЧЕГО НОВОГО: ВСЕ ПРОФИЛИ ИЗ КОПИИ УЖЕ ЕСТЬ В БИБЛИОТЕКЕ</string>
+    <string name="restore_nothing_report">НИЧЕГО НЕ ДОБАВЛЕНО - %1$s</string>
+    <string name="restore_empty">В РЕЗЕРВНОЙ КОПИИ НЕТ ПРОФИЛЕЙ</string>
+    <string name="restore_not_backup">Неверный или неподдерживаемый файл копии Contour. Профили не добавлены.</string>
+    <string name="restore_too_big">Файл слишком большой для копии Contour (более 8 МБ).</string>
+
+    <!-- Сообщения модуля :core -->
+    <string name="core_label_read_dac_first">СНАЧАЛА СЧИТАЙТЕ ЦАП</string>
+    <string name="core_label_preamp_out_of_range">ПРЕАМП ВНЕ ДИАПАЗОНА</string>
+    <string name="core_label_invalid_eq_edit_band">НЕВЕРНЫЙ EQ - ИЗМЕНИТЕ ПОЛОСУ</string>
+    <string name="core_label_invalid_adjust_band_count">НЕВЕРНЫЙ EQ - измените число полос</string>
+    <string name="core_label_invalid_adjust_shelf">НЕВЕРНЫЙ EQ - измените усиление или Q полки</string>
+    <string name="core_label_invalid_adjust_preamp">НЕВЕРНЫЙ EQ - измените преамп</string>
+    <string name="core_label_invalid_adjust_frequency">НЕВЕРНЫЙ EQ - измените частоту</string>
+    <string name="core_label_invalid_adjust_gain">НЕВЕРНЫЙ EQ - измените усиление</string>
+    <string name="core_label_invalid_adjust_q">НЕВЕРНЫЙ EQ - измените Q</string>
+    <string name="core_label_read_only">ТОЛЬКО ЧТЕНИЕ</string>
+    <string name="core_label_bands_max">ПОЛОС: %1$s - МАКС. %2$s</string>
+    <string name="core_label_band_type_edit">ПОЛОСА %1$s: ТИП НЕ ПОДДЕРЖ. - ИЗМЕНИТЕ</string>
+    <string name="core_label_band_type">ПОЛОСА %1$s: ТИП НЕ ПОДДЕРЖ.</string>
+    <string name="core_label_band_freq_edit">ПОЛОСА %1$s: ЧАСТОТА %2$s ГЦ - ИЗМЕНИТЕ</string>
+    <string name="core_label_band_freq">ПОЛОСА %1$s: ЧАСТОТА %2$s ГЦ</string>
+    <string name="core_label_band_gain_edit">ПОЛОСА %1$s: УСИЛ. %2$s ДБ - ИЗМЕНИТЕ</string>
+    <string name="core_label_band_gain">ПОЛОСА %1$s: УСИЛ. %2$s ДБ</string>
+    <string name="core_label_band_q_edit">ПОЛОСА %1$s: Q %2$s - ИЗМЕНИТЕ</string>
+    <string name="core_label_band_q">ПОЛОСА %1$s: Q %2$s</string>
+    <string name="core_label_band_shelf_q_edit">ПОЛОСА %1$s: Q ПОЛКИ %2$s - ИЗМЕНИТЕ</string>
+    <string name="core_label_band_shelf_q">ПОЛОСА %1$s: Q ПОЛКИ %2$s</string>
+    <string name="core_label_band_peak_q_edit">ПОЛОСА %1$s: Q PEAK %2$s - ИЗМЕНИТЕ</string>
+    <string name="core_label_band_peak_q">ПОЛОСА %1$s: Q PEAK %2$s</string>
+    <string name="core_label_preamp">ПРЕАМП</string>
+    <string name="core_label_pre_gain">ПРЕДУСИЛЕНИЕ</string>
+
+    <string name="core_issue_read_dac_first">Сначала считайте ЦАП</string>
+    <string name="core_issue_read_only">%1$s доступен только для чтения в Contour</string>
+    <string name="core_issue_uac2_only">%1$s принимает EQ только в режиме UAC 2.0: переключите версию UAC на UAC 2.0 в FiiO Control</string>
+    <string name="core_issue_added_uac2_only">%1$s принимает EQ из Contour только в режиме UAC 2.0</string>
+    <string name="core_issue_band_type_unsupported">Полоса %1$s: тип не поддерживается</string>
+    <string name="core_issue_band_freq_outside">Полоса %1$s: частота %2$s Гц вне %3$s-%4$s Гц</string>
+    <string name="core_issue_band_gain_outside">Полоса %1$s: усиление %2$s дБ вне %3$s..%4$s дБ</string>
+    <string name="core_issue_band_q_outside">Полоса %1$s: Q %2$s вне %3$s-%4$s</string>
+    <string name="core_issue_band_shelf_q_outside">Полоса %1$s: Q полки %2$s вне %3$s-%4$s</string>
+    <string name="core_issue_band_peak_q_outside">Полоса %1$s: Q пика %2$s вне %3$s-%4$s</string>
+    <string name="core_issue_band_gain_outside_shelf">Полоса %1$s: усиление %2$s дБ вне %3$s..%4$s дБ (полка на %5$s ограничена измеренным диапазоном)</string>
+    <string name="core_issue_band_q_outside_shelf">Полоса %1$s: Q %2$s вне %3$s-%4$s (полка на %5$s ограничена измеренным диапазоном)</string>
+    <string name="core_issue_band_shelf_no_response">Полоса %1$s: усиление/Q полки не даёт реального отклика</string>
+    <string name="core_issue_band_takes_only">Полоса %1$s: %2$s поддерживает только %3$s</string>
+    <string name="core_issue_kt_bands_over">KT поддерживает %1$s полос; без обрезки</string>
+    <string name="core_issue_band_type_not_supported">Полоса %1$s: %2$s не поддерживается %3$s</string>
+    <string name="core_issue_band_hz_outside">Полоса %1$s: %2$s Гц вне %3$s-%4$s Гц</string>
+    <string name="core_issue_band_db_outside">Полоса %1$s: %2$s дБ вне %3$s..%4$s дБ</string>
+    <string name="core_issue_pregain_outside">Предусиление %1$s вне %2$s..%3$s дБ</string>
+    <string name="core_issue_preamp_range">Преамп %1$s дБ вне диапазона %2$s..%3$s дБ</string>
+    <string name="core_issue_bands_over">%1$s полос; %2$s принимает %3$s; без обрезки</string>
+    <string name="core_issue_enabled_bands_over">Включено полос: %1$s; %2$s поддерживает %3$s</string>
+    <string name="core_issue_band_unsafe_shelf">%1$s: полосу %2$s нельзя безопасно применить. Уменьшите подъём, повысьте частоту полки или измените Q.</string>
+    <string name="core_issue_band_unsafe">%1$s: полосу %2$s нельзя безопасно применить. Уменьшите подъём или измените частоту/Q.</string>
+    <string name="core_issue_auto_needs">этому EQ нужно %1$s дБ; Contour поддерживает до %2$s дБ для этого устройства. Уменьшите суммарный подъём.</string>
+    <string name="core_issue_auto_no_band">такой подъём вызовет искажения на громких треках, а все %1$s полос заняты. Отключите одну полосу или уменьшите подъём.</string>
+    <string name="core_issue_auto_no_response">АВТО-преамп: нет конечного отклика; невозможно отправить на %1$s</string>
+    <string name="core_issue_tp65_preamp">Contour пока не записывает преамп EPZ TP65, поэтому он остаётся на 0 дБ; этому EQ нужно %1$s дБ. Уменьшите подъём или задайте преамп 0 дБ (возможен клиппинг).</string>
+    <string name="core_note_freedsp_mini_write">Contour записывает только в Custom EQ (слот 7)</string>
+    <string name="core_issue_freedsp_mini_other_slot">FreeDSP Mini находится в слоте %1$s (слот %2$s). Сначала переключите его на Custom EQ в приложении Moondrop. Ничего не отправлено.</string>
+    <string name="core_issue_freedsp_mini_pre_gain">FreeDSP Mini не принял PRE GAIN (отправлено %1$s дБ, считано %2$s дБ), ничего не сохранено. Переподключите его для возврата к сохранённому EQ.</string>
+    <string name="core_issue_freedsp_mini_pre_gain_no_reply">FreeDSP Mini не ответил на чтение PRE GAIN, ничего не сохранено. Переподключите его для возврата к сохранённому EQ.</string>
+    <string name="core_issue_freedsp_mini_incomplete_read">FreeDSP Mini ответил не на все запросы. Ничего не отправлено. Переподключите его и попробуйте снова.</string>
+    <string name="core_freedsp_mini_firmware">Прошивка %1$s</string>
+    <string name="core_freedsp_mini_firmware_not_read">Прошивка не считана</string>
+    <string name="core_freedsp_mini_slot_named">Слот EQ %1$s %2$s</string>
+    <string name="core_freedsp_mini_slot">Слот EQ %1$s</string>
+    <string name="core_freedsp_mini_slot_not_read">Слот EQ не считан</string>
+    <string name="core_freedsp_mini_pre_gain_read">Предусиление %1$s дБ</string>
+    <string name="core_freedsp_mini_pre_gain_not_read">Предусиление не считано</string>
+    <string name="core_freedsp_mini_band">"%1$s  %2$s  %3$s Гц  %4$s дБ  Q %5$s"</string>
+    <string name="core_freedsp_mini_band_no_reply">"%1$s  нет ответа"</string>
+    <string name="core_issue_freedsp_mini_not_taken">FreeDSP Mini не принял полосы (%1$s), ничего не сохранено. Переподключите его для возврата к сохранённому EQ.</string>
+    <string name="core_issue_kt_channels_unknown">Нельзя отправить: Contour не может определить конфигурацию каналов этого ЦАП.</string>
+    <string name="core_note_dawn_bank">ЦАП находится на индексе EQ %1$s (встроенный пресет). Переключите ЦАП в режим PEQ (индекс %2$s): удержание кнопки отправки записывает в активный слот.</string>
+    <string name="core_import_filter_unreadable">фильтр %1$s не читается, пропущен</string>
+    <string name="core_import_filters_unreadable">фильтры %1$s не читаются, пропущены</string>
+    <string name="core_import_preamp_unreadable">преамп не читается, пропущен</string>
+
+    <!-- Настройки страницы ЦАП из :core -->
+    <string name="core_setting_volume">ГРОМКОСТЬ</string>
+    <string name="core_setting_volume_steps">ШАГ ГРОМКОСТИ</string>
+    <string name="core_setting_balance">БАЛАНС</string>
+    <string name="core_setting_in_line_mic">МИКРОФОН НА КАБЕЛЕ</string>
+    <string name="core_setting_light">ПОДСВЕТКА</string>
+    <string name="core_setting_usb_audio">USB АУДИО</string>
+    <string name="core_setting_filter">ФИЛЬТР</string>
+    <string name="core_setting_gain">УСИЛЕНИЕ (GAIN)</string>
+    <string name="core_setting_output">ВЫХОД</string>
+    <string name="core_setting_dre">DRE</string>
+    <string name="core_setting_buttons">КНОПКИ</string>
+    <string name="core_setting_brightness">ЯРКОСТЬ</string>
+    <string name="core_setting_screen_off">ВЫКЛ. ЭКРАНА</string>
+    <string name="core_setting_rotation">ПОВОРОТ</string>
+    <string name="core_setting_language">ЯЗЫК</string>
+    <string name="core_setting_mic_gain">УСИЛЕНИЕ МИКР.</string>
+    <string name="core_setting_eq_index">ИНДЕКС EQ</string>
+    <string name="core_setting_global_gain">ОБЩЕЕ УСИЛЕНИЕ</string>
+    <string name="core_setting_pre_gain">ПРЕДУСИЛЕНИЕ</string>
+    <string name="core_setting_max_volume">МАКС. ГРОМКОСТЬ</string>
+    <string name="core_setting_preset">ПРЕСЕТ</string>
+    <string name="core_setting_eq">EQ</string>
+    <string name="core_setting_section_device">УСТРОЙСТВО</string>
+    <string name="core_setting_section_screen">ЭКРАН</string>
+    <string name="core_setting_section_sound">ЗВУК</string>
+    <string name="core_setting_off">ВЫКЛ</string>
+    <string name="core_setting_on">ВКЛ</string>
+    <string name="core_setting_high">ВЫСОКОЕ</string>
+    <string name="core_setting_low">НИЗКОЕ</string>
+    <string name="core_setting_class_ab">CLASS AB</string>
+    <string name="core_setting_class_h">CLASS H</string>
+    <string name="core_setting_mode_a">MODE A</string>
+    <string name="core_setting_mode_b">MODE B</string>
+    <string name="core_setting_uac_1">UAC 1.0</string>
+    <string name="core_setting_uac_2">UAC 2.0</string>
+    <string name="core_setting_min_phase_fast">МИН. ФАЗА БЫСТРЫЙ</string>
+    <string name="core_setting_lin_phase_fast">ЛИН. ФАЗА БЫСТРЫЙ</string>
+    <string name="core_setting_min_phase_slow">МИН. ФАЗА МЕДЛЕННЫЙ</string>
+    <string name="core_setting_lin_phase_slow">ЛИН. ФАЗА МЕДЛЕННЫЙ</string>
+    <string name="core_setting_non_oversampling">БЕЗ ПЕРЕДИСКРЕТИЗАЦИИ</string>
+    <string name="core_setting_min_f">MIN F</string>
+    <string name="core_setting_lin_f">LIN F</string>
+    <string name="core_setting_min_s">MIN S</string>
+    <string name="core_setting_lin_s">LIN S</string>
+    <string name="core_setting_nos">NOS</string>
+    <string name="core_setting_fast_ll">FAST-LL</string>
+    <string name="core_setting_fast_pc">FAST-PC</string>
+    <string name="core_setting_slow_ll">SLOW-LL</string>
+    <string name="core_setting_slow_pc">SLOW-PC</string>
+    <string name="core_setting_non_os">NON-OS</string>
+    <string name="core_setting_t_15s">15 С</string>
+    <string name="core_setting_t_30s">30 С</string>
+    <string name="core_setting_t_1min">1 МИН</string>
+    <string name="core_setting_t_2min">2 МИН</string>
+    <string name="core_setting_t_5min">5 МИН</string>
+    <string name="core_setting_t_10min">10 МИН</string>
+    <string name="core_setting_t_30min">30 МИН</string>
+    <string name="core_setting_chinese">КИТАЙСКИЙ</string>
+    <string name="core_setting_english">АНГЛИЙСКИЙ</string>
+    <string name="core_setting_no_reply">нет ответа</string>
+    <string name="core_setting_firmware">ПО %1$s</string>
+    <string name="core_setting_upsampling">АПСЭМПЛИНГ</string>
+    <string name="core_setting_usb_mode">РЕЖИМ USB</string>
+    <string name="core_setting_firmware_label">ПРОШИВКА</string>
+    <string name="core_setting_game_effect">ИГРОВОЙ ЭФФЕКТ</string>
+    <string name="core_setting_led_colour">ЦВЕТ ИНДИКАТОРА</string>
+    <string name="core_setting_sample_format">ФОРМАТ ПОТОКА</string>
+    <string name="core_setting_none">НЕТ</string>
+    <string name="core_setting_fps">FPS</string>
+    <string name="core_setting_virtual_7_1">ВИРТУАЛЬНЫЙ 7.1</string>
+    <string name="core_setting_min_phase">МИНИМАЛЬНАЯ ФАЗА</string>
+    <string name="core_setting_lin_phase_apodizing_fast">ЛИН. ФАЗА АПОДИЗ. БЫСТРЫЙ СПАД</string>
+    <string name="core_setting_lin_phase_fast_low_ripple">ЛИН. ФАЗА БЫСТРЫЙ СПАД МАЛ. ПУЛЬС.</string>
+    <string name="core_setting_min_phase_fast_low_dispersion">МИН. ФАЗА БЫСТРЫЙ СПАД МАЛ. ДИСП.</string>
+    <string name="core_setting_min">MIN</string>
+    <string name="core_setting_lin_apod">LIN APOD</string>
+    <string name="core_setting_lin_fast">LIN FAST</string>
+    <string name="core_setting_lin_fast_lr">LIN FAST LR</string>
+    <string name="core_setting_lin_slow">LIN SLOW</string>
+    <string name="core_setting_min_fast">MIN FAST</string>
+    <string name="core_setting_min_slow">MIN SLOW</string>
+    <string name="core_setting_min_fast_ld">MIN FAST LD</string>
+    <string name="core_reset_diff_line">%1$s: %2$s -> %3$s</string>
+    <string name="core_reset_restored">%1$s: восстановлено</string>
+    <string name="core_reset_unchanged">%1$s: без изменений</string>
+    <string name="core_reset_read_only">%1$s: только чтение, не записано</string>
+    <string name="core_reset_session_ended">%1$s: не восстановлено (сессия ЦАП завершена)</string>
+    <string name="core_reset_no_reply">%1$s: НЕ восстановлено: нет ответа</string>
+    <string name="core_reset_reads">%1$s: НЕ восстановлено: ЦАП возвращает %2$s, сохранено %3$s</string>
+    <string name="send_eq_simplified">EQ упрощён</string>
+    <string name="filter_notch">NOTCH</string>
+    <string name="filter_band_stop">BAND STOP</string>
+    <string name="ds3_on_no_eq">ВКЛ · БЕЗ EQ</string>
+    <string name="ds3_upsampling">ОТКЛЮЧАЕТ EQ · ВОЗМОЖНЫ ИСКАЖЕНИЯ</string>
+    <string name="ds3_enable_upsampling">Включить апсэмплинг? DS3 отключает EQ при активном апсэмплинге. На тестовом экземпляре звук также искажался.</string>
+    <string name="ds3_enable_eq">Включить EQ? DS3 сначала отключит апсэмплинг, так как они не работают одновременно.</string>
+    <string name="ds3_turn_on">ВКЛЮЧИТЬ</string>
+    <string name="ds3_uac1_eq">В UAC 1.0 СВОЙ EQ · 8 ПОЛОС</string>
+    <string name="ds3_bandwidth">У полосы %1$s не задана ширина, поэтому Contour может только показать этот слот. Отправьте EQ из Contour, чтобы заменить его.</string>
+    <string name="ds3_centre">Полоса %1$s настроена слишком высоко для текущей частоты дискретизации, поэтому Contour может только показать этот слот. Отправьте EQ из Contour, чтобы заменить его.</string>
+    <string name="ds3_band_q">У полосы %1$s ширина, которую Contour не может конвертировать, поэтому слот доступен только для просмотра. Отправьте EQ из Contour, чтобы заменить его.</string>
+    <string name="ds3_usb_restart">Переключить на %1$s? DS3 перезапустится как другое USB-устройство. Переподключение вернёт UAC 2.0.</string>
+    <string name="ds3_game_disconnect">Сменить игровой эффект на %1$s? DS3 может отключиться от USB.</string>
+    <string name="ds3_switch">ПЕРЕКЛЮЧИТЬ НА %1$s</string>
+</resources>
